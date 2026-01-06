@@ -18,20 +18,36 @@ This project makes use of the following:
         cd ~/ws/src
         git clone https://github.com/osrf/rvizweb/
 
-1. You will need the LTS version of Node.js. Add the PPA so that `rosdep` can fetch it:
+1. You will need Node.js to build the rvizweb frontend.
 
-        curl -sL https://deb.nodesource.com/setup_8.x | sudo bash -
+    > **Note:** rvizweb was originally developed against Node.js 8, which is now end-of-life.
+On modern systems, installing Node.js 8 may not be possible. In practice, a newer
+Node.js LTS version is typically required, but this project does not officially
+guarantee compatibility with newer Node.js versions.
+
+    Install Node.js using your preferred method for your platform.
 
 1. Install ROS and system dependencies (assumes you already have ROS core):
 
         cd ~/ws
         rosdep install --from-paths src --ignore-src -r -y
 
-1. Build and install your workspace; this will run `bower` and `polymer-cli`
-   to generate and install the site:
+1. Build the rvizweb frontend before installing the workspace. The web frontend must be built manually before running `catkin_make install`. If the frontend is not built, the install step will fail because the generated
+frontend files will be missing.
+
+    First, build the frontend:
+
+        cd ~/ws/src/rvizweb/www
+        npm install
+        npm run build
+
+    This step generates the `www/build/www` directory required by the install step.
+
+1. Build and install the workspace:
 
         cd ~/ws
         catkin_make install
+
 
 1. Launch RVizWeb:
 
